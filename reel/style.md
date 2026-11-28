@@ -14,7 +14,7 @@ Puedes editar este archivo cuando quieras, o pedírmelo.
 - Voz: la de serie del modelo (conds.pt), sin clonar; la llamamos «la de serie»
 - Ajustes: exaggeration 0.5, cfg_weight 0.5
 - Nunca voces que seseen (nada de Kokoro ni voces latinoamericanas)
-- Va lenta: unos 80 s de CPU por segundo de audio
+- Velocidad: unos 17 s de CPU por segundo de audio (35 s de voz en ~10 min, nov 2026)
 - Idioma por defecto: español de España
 
 ## Guion
