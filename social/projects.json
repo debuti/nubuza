@@ -447,5 +447,44 @@
     "cover": "public/projects/odd-balls.svg",
     "screenshot_brief": "The image is a phone screenshot of the game's landing page: the red and blue balls and the Google Play button.",
     "art_hint": "For this project, a grinning kawaii red ball with its mouth wide open chasing a worried blue ball that splits into little copies off the wall of a pastel arena, a bet slip (red vs blue, ×3) and a stack of gold coins fit well; add Odd Balls' red #ff6b6b and blue #6b9bff to the nubuza pastels."
+  },
+  {
+    "id": "save-to",
+    "name": "No thanks, save to",
+    "url": "https://apps.nubuza.com/files/save-to/",
+    "pitch": "Save any file where you want from “Open with” or “Share”, instead of opening it.",
+    "facts": [
+      "An Android app that shows up in “Open with” and “Share” for any file: pick “Save to…” and the file is copied to the folder you choose.",
+      "Made for apps that only let you open a file, not keep it. Telegram is the classic case: its own copy hides in a cache folder.",
+      "Saves anywhere the Android picker reaches: internal storage, SD card, USB drives, Google Drive and other cloud apps.",
+      "Remembers the last folder, or always saves to the same one without asking. Several files at once go into one folder.",
+      "Big files show a progress bar and can be cancelled; half-written files are removed.",
+      "It makes a copy: the original stays where it was.",
+      "No storage permissions, no account, no tracking. The only ad is a small banner on the main screen, never while saving.",
+      "Free, in English and Spanish. Android only; the website is the landing page.",
+      "The mascot is a smiling yellow folder with a blue arrow dropping into it.",
+      "Made by nubuza."
+    ],
+    "hashtags": [
+      "nothankssaveto",
+      "android",
+      "androidapps",
+      "telegram",
+      "filemanager",
+      "savefiles",
+      "productivity",
+      "phonetips",
+      "lifehack",
+      "kawaii",
+      "cuteapp",
+      "privacyfirst"
+    ],
+    "media": {
+      "screenshot": 2,
+      "illustration": 3
+    },
+    "cover": "public/projects/save-to.svg",
+    "screenshot_brief": "The image is a phone screenshot of the app's landing page: the smiling folder mascot, the promise to save any file where you want instead of opening it, and how it works.",
+    "art_hint": "For this project, a smiling kawaii yellow folder (#ffd27f, tab #f5b04f) with a blue arrow (#5aa8f0) dropping into it, flying files and documents, a phone share sheet with “Save to…” and a sky blue #ddf0ff fit well, with the nubuza pastels."
   }
 ]
