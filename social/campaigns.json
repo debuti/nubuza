@@ -12,6 +12,20 @@
       "Christmas look: snow and lights in the app, which you can switch off.",
       "Spanish version: https://apps.nubuza.com/a-long-journey/es/ . Also on Google Play for Android."
     ],
-    "hashtags": ["mywrapped", "2026wrapped", "yearinreview", "travelwrapped"]
+    "hashtags": [
+      "mywrapped",
+      "2026wrapped",
+      "yearinreview",
+      "travelwrapped"
+    ]
+  },
+  {
+    "project": "la-gasopedia",
+    "from": "2026-12-10",
+    "until": "2027-01-15",
+    "share": 0.7,
+    "facts": [
+      "Campaign: push it hard. Angle: Christmas and New Year road trips home; fill up where it pays off on the way."
+    ]
   }
 ]

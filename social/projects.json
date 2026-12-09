@@ -486,5 +486,43 @@
     "cover": "public/projects/save-to.svg",
     "screenshot_brief": "The image is a phone screenshot of the app's landing page: the smiling folder mascot, the promise to save any file where you want instead of opening it, and how it works.",
     "art_hint": "For this project, a smiling kawaii yellow folder (#ffd27f, tab #f5b04f) with a blue arrow (#5aa8f0) dropping into it, flying files and documents, a phone share sheet with “Save to…” and a sky blue #ddf0ff fit well, with the nubuza pastels."
+  },
+  {
+    "id": "la-gasopedia",
+    "name": "La Gasopedia",
+    "url": "https://apps.nubuza.com/la-gasopedia/",
+    "lang": "es",
+    "pitch": "Las apps de gasolineras te dicen cuál es la más barata. La Gasopedia te dice cuál te compensa en tu ruta, contando el desvío.",
+    "facts": [
+      "App Android, solo para España: dices a dónde vas y te dice qué gasolinera te compensa, la mejor cerca de tu ruta y cuántos minutos te desvías para llegar.",
+      "Sin destino, te enseña las gasolineras de alrededor en un mapa de verde (barata) a rojo (cara), con las 3 mejores numeradas.",
+      "Precios oficiales del Ministerio, actualizados cada media hora.",
+      "El desvío se calcula en tu móvil, sin enviar tu ruta a ningún servidor. Sin cuenta.",
+      "Histórico de precios de cada gasolinera frente a la media de su zona y el Brent.",
+      "Registro de repostajes: consumo real, coste por kilómetro y gráficas de gasto.",
+      "Funciona en Android Auto. Te lleva con Google Maps, Waze u OsmAnd.",
+      "Gratis. En Google Play: https://play.google.com/store/apps/details?id=com.nubuza.android.repostea",
+      "Hecha por nubuza."
+    ],
+    "hashtags": [
+      "lagasopedia",
+      "gasolina",
+      "gasolineras",
+      "diesel",
+      "ahorro",
+      "precioscombustible",
+      "roadtrip",
+      "conducir",
+      "androidauto",
+      "appsespañolas",
+      "kawaii"
+    ],
+    "media": {
+      "illustration": 3,
+      "cover": 1
+    },
+    "cover": "public/projects/la-gasopedia.svg",
+    "art_hint": "For this project, a smiling kawaii pink fuel pump with blush cheeks, a winding road with a little car taking a short detour, map pins coloured green to red, a coin jar and Spanish countryside fit well; add mint green #6cc79a and pump pink #ffb3c7 to the nubuza pastels.",
+    "live_check": "https://play.google.com/store/apps/details?id=com.nubuza.android.repostea"
   }
 ]

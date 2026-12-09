@@ -45,18 +45,33 @@ def with_campaign(project: dict, campaign: dict | None) -> dict:
             "hashtags": campaign.get("hashtags", []) + project["hashtags"]}
 
 
+def is_live(project: dict) -> bool:
+    """A project with live_check (e.g. its Play listing, while in review) is skipped until that URL answers."""
+    if not (url := project.get("live_check")):
+        return True
+    try:
+        return requests.get(url, timeout=20).status_code == 200
+    except requests.RequestException:
+        return False
+
+
 def pick(rng: random.Random, args) -> tuple[dict, str]:
     projects = load_projects()
-    live = {c["project"]: c for c in campaigns(datetime.now(timezone.utc).date().isoformat())}
+    if not args.project:
+        projects = [p for p in projects if is_live(p)]
+    ids = {p["id"] for p in projects}
+    live = {c["project"]: c for c in campaigns(datetime.now(timezone.utc).date().isoformat()) if c["project"] in ids}
+    total = sum(c["share"] for c in live.values())
+    scale = min(1.0, 0.9 / total) if total else 1.0  # several campaigns at once share 90 %, the rest keeps 10 %
     if args.project:
         project = next(p for p in projects if p["id"] == args.project)
     else:
         roll, project = rng.random(), None
         for c in live.values():  # each campaign takes its share of the posts; the rest go to any project
-            if roll < c["share"]:
+            if roll < c["share"] * scale:
                 project = next(p for p in projects if p["id"] == c["project"])
                 break
-            roll -= c["share"]
+            roll -= c["share"] * scale
         project = project or rng.choice(projects)
     project = with_campaign(project, live.get(project["id"]))
     kinds, weights = zip(*project["media"].items())

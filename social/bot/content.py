@@ -22,7 +22,7 @@ MEDIA_BRIEF = {
 }
 
 SYSTEM = """You write social media posts for nubuza, a tiny studio of cute web projects (nubuza.com).
-The voice is kawaii: warm, playful, sweet, a little cheeky, with a few emojis. Always write in English.
+The voice is kawaii: warm, playful, sweet, a little cheeky, with a few emojis. Write in English unless the prompt asks for another language.
 Posts promote one project and invite people to try it. Be accurate: only claim features listed in the
 project facts. Never use real people's names, never mention specific real users, keep it safe for work.
 Vary the angle and wording from the recent posts you are shown."""
@@ -143,7 +143,8 @@ def from_claude(project: dict, media: str, recent: list[str], how: str) -> dict:
     prompt = (
         f"Project: {project['name']} ({project['url']})\n"
         f"Pitch: {project['pitch']}\n"
-        "Facts:\n" + "\n".join(f"- {f}" for f in project["facts"]) + "\n\n"
+        + ("Write this post in Spanish from Spain (the app is only for Spain).\n" if project.get("lang") == "es" else "")
+        + "Facts:\n" + "\n".join(f"- {f}" for f in project["facts"]) + "\n\n"
         f"Post type: {media}. {brief}\n\n"
         "Recent posts (don't repeat them):\n" + ("\n".join(f"- {r}" for r in recent) or "- none yet")
     )
@@ -158,8 +159,10 @@ def from_bank(project: dict, used: set[str], rng: random.Random) -> dict:
     bank = json.loads((SOCIAL / "fallback_posts.json").read_text())
     mine = [p for p in bank if p["project"] == project["id"]]
     if not mine:  # a new project without bank entries yet
-        mine = [{"id": f"{project['id']}-generic", "media": "cover", "headline": f"Meet {project['name']} 💗",
-                 "body": f"✨ {project['pitch']} Come say hi! 🥰"}]
+        es = project.get("lang") == "es"
+        mine = [{"id": f"{project['id']}-generic", "media": "cover",
+                 "headline": f"{'Te presentamos' if es else 'Meet'} {project['name']} 💗",
+                 "body": f"✨ {project['pitch']} {'¡Pruébala!' if es else 'Come say hi!'} 🥰"}]
     fresh = [p for p in mine if p["id"] not in used] or mine  # start over once all were used
     post = dict(rng.choice(fresh))
     art = SOCIAL / "bank_art" / f"{post['id']}.svg"  # pre-drawn illustration for this exact post
@@ -206,6 +209,7 @@ def compose(post: dict, project: dict, rng: random.Random) -> dict:
         x_text = f"{body}\n\n{project['url']}"
 
     caption = (f"{post['body'].strip()}\n\n"
-               f"💗 {project['name']}: {project['url'].removeprefix('https://').rstrip('/')} (link in bio)\n"
-               f"☁️ more cute things at nubuza.com\n.\n" + " ".join(f"#{t}" for t in tags[:IG_TAGS]))
+               f"💗 {project['name']}: {project['url'].removeprefix('https://').rstrip('/')} "
+               + ("(enlace en la bio)\n☁️ más cositas monas en nubuza.com\n.\n" if project.get("lang") == "es"
+                  else "(link in bio)\n☁️ more cute things at nubuza.com\n.\n") + " ".join(f"#{t}" for t in tags[:IG_TAGS]))
     return {"x": x_text, "instagram": caption[:2200]}
