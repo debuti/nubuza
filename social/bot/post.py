@@ -30,9 +30,35 @@ FALLBACK_MEDIA = {"card": ["card", "screenshot", "cover"], "screenshot": ["scree
                   "illustration": ["illustration", "cover"], "cover": ["cover"]}
 
 
+def campaigns(today: str) -> list[dict]:
+    """Campaigns running today (social/campaigns.json): their projects go first in the draw."""
+    path = ROOT / "social" / "campaigns.json"
+    live = json.loads(path.read_text()) if path.exists() else []
+    return [c for c in live if c["from"] <= today <= c["until"]]
+
+
+def with_campaign(project: dict, campaign: dict | None) -> dict:
+    if not campaign:
+        return project
+    return {**project, "pitch": campaign.get("pitch", project["pitch"]),
+            "facts": campaign.get("facts", []) + project["facts"],
+            "hashtags": campaign.get("hashtags", []) + project["hashtags"]}
+
+
 def pick(rng: random.Random, args) -> tuple[dict, str]:
     projects = load_projects()
-    project = next(p for p in projects if p["id"] == args.project) if args.project else rng.choice(projects)
+    live = {c["project"]: c for c in campaigns(datetime.now(timezone.utc).date().isoformat())}
+    if args.project:
+        project = next(p for p in projects if p["id"] == args.project)
+    else:
+        roll, project = rng.random(), None
+        for c in live.values():  # each campaign takes its share of the posts; the rest go to any project
+            if roll < c["share"]:
+                project = next(p for p in projects if p["id"] == c["project"])
+                break
+            roll -= c["share"]
+        project = project or rng.choice(projects)
+    project = with_campaign(project, live.get(project["id"]))
     kinds, weights = zip(*project["media"].items())
     return project, args.media or rng.choices(kinds, weights)[0]
 
